@@ -25,7 +25,9 @@
   // Click page 2..N, waiting until each click brought new entries
   const paginate = async (pages, count) => {
     for (let p = 2; p <= pages; p++) {
-      const item = pageItem(p);
+      // the page numbers render a moment after the list → wait for them
+      let item;
+      for (let i = 0; i < 20 && !(item = pageItem(p)); i++) await sleep(250);
       if (!item) { console.warn('Seite fehlt', p); continue; }
       const before = count(); item.click();
       for (let i = 0; i < 40 && count() === before; i++) await sleep(250);
