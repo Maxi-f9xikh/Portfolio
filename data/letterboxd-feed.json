@@ -1,6 +1,16 @@
 {
- "fetched": "2026-11-20T22:54:23+00:00",
+ "fetched": "2026-12-05T04:35:25+00:00",
  "entries": [
+  {
+   "title": "Blade Runner",
+   "year": 1982,
+   "tmdb": 78,
+   "date": "2026-12-05",
+   "rating": 4.0,
+   "rewatch": false,
+   "liked": false,
+   "review": "Good movie, but I feel like nostalgia and its status as a cult classic are carrying this movie really bad. I can understand why it’s so highly rated, especially considering when it came out, but it’s a bit overrated imo. I think I’ll enjoy Blade Runner 2049 with Ryan Gosling and Harrison Ford a lot more.\n4/5"
+  },
   {
    "title": "The Hunger Games: Sunrise on the Reaping",
    "year": 2026,
@@ -490,16 +500,6 @@
    "rewatch": true,
    "liked": true,
    "review": "Peak\n5/5"
-  },
-  {
-   "title": "Spider-Man: Brand New Day",
-   "year": 2026,
-   "tmdb": 969681,
-   "date": "2026-08-11",
-   "rating": 5.0,
-   "rewatch": true,
-   "liked": true,
-   "review": "Absolute cinema"
   }
  ]
 }
