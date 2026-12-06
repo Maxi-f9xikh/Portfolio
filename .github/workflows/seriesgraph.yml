@@ -1,0 +1,41 @@
+name: Series Graph ratings
+
+# Community ratings for the dashboard. The API terms allow caching for 12 hours, so the result
+# lives in its own branch "community-data" that is replaced on every run (no history is kept).
+on:
+  schedule:
+    - cron: "41 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: community-data
+  cancel-in-progress: false
+
+jobs:
+  ratings:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python tools/seriesgraph_ratings.py "$RUNNER_TEMP/community.json"
+        env:
+          SERIESGRAPH_API_KEY: ${{ secrets.SERIESGRAPH_API_KEY }}
+      - name: Replace the community-data branch
+        run: |
+          if [ ! -f "$RUNNER_TEMP/community.json" ]; then
+            echo "No data (API key missing)."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan community-data
+          git rm -rfq .
+          cp "$RUNNER_TEMP/community.json" community.json
+          git add community.json
+          git commit -qm "Series Graph community ratings"
+          git push --force origin community-data

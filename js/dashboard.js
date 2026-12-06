@@ -538,6 +538,33 @@ function reviewHTML(meta, text) {
     return `<div class="modal-review"><div class="review-meta">${meta}</div>${esc(text)}</div>`;
 }
 
+// ── COMMUNITY RATINGS ─────────────────────────
+// Shows: Series Graph API, fetched by a GitHub Action (terms: max. 12 h old, icon + name + link at every rating)
+const COMMUNITY_URL = 'https://raw.githubusercontent.com/Maxi-f9xikh/Portfolio/community-data/community.json';
+
+async function loadCommunity() {
+    if (dash.community) return dash.community;
+    try {
+        const r = await fetch(COMMUNITY_URL, { cache: 'no-cache' });
+        const c = r.ok ? await r.json() : null;
+        dash.community = c && Date.now() - new Date(c.fetched) < 12 * 3600000 ? c.shows : {};
+    } catch { dash.community = {}; }
+    return dash.community;
+}
+
+const fmtCommunity = r => Number(r).toLocaleString('de-DE', { maximumFractionDigits: 1 });
+const seriesGraphHTML = (c, rating) => `<a class="sg-rating" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer"><img src="${esc(c.icon)}" alt="" width="16" height="16">Series Graph <b>${fmtCommunity(rating)}/10</b></a>`;
+
+// Films: Letterboxd's official embed (letterboxd.com/about/embed-our-ratings), loaded only after a click
+function letterboxdEmbedHTML(id) {
+    if (!dash.letterboxdAllowed) {
+        return `<h4>Community</h4><button type="button" class="filter-btn" data-load-letterboxd="${id}">Letterboxd-Bewertung anzeigen</button>
+            <p class="embed-note">Beim Anzeigen werden Daten (z. B. deine IP-Adresse) an Letterboxd übertragen. <a href="datenschutz.html#letterboxd">Mehr dazu</a></p>`;
+    }
+    const theme = document.body.classList.contains('dark-mode') ? '' : '?theme=light';
+    return `<h4>Community</h4><iframe class="letterboxd-embed" src="https://embed.letterboxd.com/tmdb/${id}/embed-histogram/${theme}" title="Community-Bewertung auf Letterboxd" width="320" height="170" scrolling="no"></iframe>`;
+}
+
 async function openModal(kind, id) {
     id = Number(id);
     const d = dash.data;
@@ -606,6 +633,7 @@ async function openModal(kind, id) {
             </div>
             ${overview ? `<div class="modal-section"><h4>Handlung</h4><p style="font-size:14px;color:var(--text-muted)">${esc(overview)}</p></div>` : ''}
             ${sections}
+            ${kind === 'film' ? `<div class="modal-section" id="dash-modal-community">${letterboxdEmbedHTML(id)}</div>` : ''}
             <div class="modal-section" id="dash-modal-reviews"></div>
             <div class="modal-section"><div class="modal-links">${links.map(([u, l]) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${l} ↗</a>`).join('')}</div></div>`;
     };
@@ -613,8 +641,10 @@ async function openModal(kind, id) {
     const modal = $('dash-modal');
     if (!modal.open) modal.showModal();
 
-    const [det, reviews] = await Promise.all([tmdbGet(overviewPath), loadReviews()]);
+    const [det, reviews, community] = await Promise.all([tmdbGet(overviewPath), loadReviews(), kind === 'show' ? loadCommunity() : {}]);
     if (!modal.open) return;
+    const sg = community[id];
+    if (sg) ratings += ratingBox(`Community · ${fmtNum(sg.votes)} Stimmen`, seriesGraphHTML(sg, sg.rating));
     render(det && det.overview, det && det.backdrop_path);
 
     let revs = [];
@@ -623,7 +653,8 @@ async function openModal(kind, id) {
     } else if (kind === 'show') {
         revs = d.diary.filter(e => e.tmdb === id && e.review && reviews[`sz-${e.id}`]).slice(0, 40).map(e => {
             const what = e.type === 'episode' ? `S${e.s}E${e.e}` : e.type === 'season' ? `Staffel ${e.s}` : 'Serie';
-            return reviewHTML(`${what} · ${relDay(e.date)}${e.rating ? ' · ' + ratingHTML(e.rating, e.score) : ''}`, reviews[`sz-${e.id}`]);
+            const epRating = e.type === 'episode' && sg && sg.episodes ? sg.episodes[`${e.s}x${e.e}`] : null;
+            return reviewHTML(`${what} · ${relDay(e.date)}${e.rating ? ' · ' + ratingHTML(e.rating, e.score) : ''}${epRating != null ? ' · ' + seriesGraphHTML(sg, epRating) : ''}`, reviews[`sz-${e.id}`]);
         });
     }
     if (revs.length) $('dash-modal-reviews').innerHTML = `<h4>Meine Reviews</h4>${revs.join('')}`;
@@ -632,7 +663,14 @@ async function openModal(kind, id) {
 function initModal() {
     const modal = $('dash-modal');
     $('dash-modal-close').addEventListener('click', () => modal.close());
-    modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+    modal.addEventListener('click', e => {
+        if (e.target === modal) modal.close();
+        const btn = e.target.closest('[data-load-letterboxd]');
+        if (btn) {
+            dash.letterboxdAllowed = true;   // until the page is reloaded
+            $('dash-modal-community').innerHTML = letterboxdEmbedHTML(Number(btn.dataset.loadLetterboxd));
+        }
+    });
     document.querySelector('.dash').addEventListener('click', e => {
         const el = e.target.closest('[data-kind][data-id]');
         if (el) openModal(el.dataset.kind, el.dataset.id);
