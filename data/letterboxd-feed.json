@@ -1,6 +1,16 @@
 {
- "fetched": "2026-12-05T04:35:25+00:00",
+ "fetched": "2026-12-07T01:23:17+00:00",
  "entries": [
+  {
+   "title": "Violent Night",
+   "year": 2022,
+   "tmdb": 899112,
+   "date": "2026-12-06",
+   "rating": 4.0,
+   "rewatch": false,
+   "liked": false,
+   "review": "Pretty fun Christmas movie and definitely something different from the usual ones. Not sure if I'll watch the sequel tho. I feel like this works perfectly fine as a standalone movie, and after hearing what people said about Nobody 2, I'm a bit skeptical.\n4/5 8/10"
+  },
   {
    "title": "Blade Runner",
    "year": 1982,
@@ -490,16 +500,6 @@
    "rewatch": true,
    "liked": false,
    "review": "Peak but wayyy too long bro\n5/5"
-  },
-  {
-   "title": "Dune: Part Two",
-   "year": 2024,
-   "tmdb": 693134,
-   "date": "2026-08-12",
-   "rating": 5.0,
-   "rewatch": true,
-   "liked": true,
-   "review": "Peak\n5/5"
   }
  ]
 }
