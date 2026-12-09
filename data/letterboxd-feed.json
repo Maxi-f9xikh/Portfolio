@@ -1,6 +1,16 @@
 {
- "fetched": "2026-12-09T06:19:01+00:00",
+ "fetched": "2026-12-09T21:29:28+00:00",
  "entries": [
+  {
+   "title": "Avengers: Endgame",
+   "year": 2019,
+   "tmdb": 299534,
+   "date": "2026-12-09",
+   "rating": 5.0,
+   "rewatch": true,
+   "liked": true,
+   "review": "Absolutely stunning. Just like Infinity War, this movie is an incredible experience from start to finish. I couldn’t tell you which of the two I prefer. The fact that they managed to bring together so many characters and storylines and deliver such a satisfying conclusion to over a decade of movies is insane.\n\nSPOILER:\n\nOne thing I don’t quite understand after watching the new post-credit scenes tho. If Loki takes young Steve away from Peggy, how does that fit with the older Steve we see at the end of Endgame? Hopefully Doomsday will clear that up.\nI'm going to the cinema on Thursday. I literally can't wait. I’m so hyped!!\n5/5 9.5/10"
+  },
   {
    "title": "Avengers: Infinity War",
    "year": 2018,
@@ -490,16 +500,6 @@
    "rewatch": true,
    "liked": false,
    "review": "This rewatch wasn’t necessary \n1/5"
-  },
-  {
-   "title": "Greenland",
-   "year": 2020,
-   "tmdb": 524047,
-   "date": "2026-08-19",
-   "rating": 3.0,
-   "rewatch": false,
-   "liked": false,
-   "review": "Good, nothing that stands out but I enjoyed it.\n3/5"
   }
  ]
 }
