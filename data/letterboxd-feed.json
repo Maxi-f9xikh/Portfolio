@@ -1,6 +1,16 @@
 {
- "fetched": "2026-12-09T21:29:28+00:00",
+ "fetched": "2026-12-11T02:59:28+00:00",
  "entries": [
+  {
+   "title": "X-Men",
+   "year": 2000,
+   "tmdb": 36657,
+   "date": "2026-12-10",
+   "rating": 3.5,
+   "rewatch": true,
+   "liked": true,
+   "review": "Goated Movie. Love the OG X-Men"
+  },
   {
    "title": "Avengers: Endgame",
    "year": 2019,
@@ -490,16 +500,6 @@
    "rewatch": true,
    "liked": false,
    "review": "With the power of friendship we win against the strongest villain 🔥🔥\nOtherwise void is actually so fucking tuff, the edits are fucking awesome. So yes great movie."
-  },
-  {
-   "title": "Lee Cronin's The Mummy",
-   "year": 2026,
-   "tmdb": 1304313,
-   "date": "2026-08-20",
-   "rating": 1.0,
-   "rewatch": true,
-   "liked": false,
-   "review": "This rewatch wasn’t necessary \n1/5"
   }
  ]
 }
