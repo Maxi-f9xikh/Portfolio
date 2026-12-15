@@ -1,14 +1,14 @@
 {
- "fetched": "2026-12-14T19:34:42+00:00",
- "total": 22319,
+ "fetched": "2026-12-15T15:28:45+00:00",
+ "total": 22432,
  "mods": {
   "1286312": {
    "name": "BoatFix (Forge/Fabric)",
-   "downloads": 14011
+   "downloads": 14079
   },
   "1539858": {
    "name": "Underwater Torch",
-   "downloads": 650
+   "downloads": 655
   },
   "1532694": {
    "name": "All Stacks to 67",
@@ -16,7 +16,7 @@
   },
   "1586696": {
    "name": "Place on Path (PoP)",
-   "downloads": 7576
+   "downloads": 7616
   }
  }
 }
