@@ -13,8 +13,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "data" / "curseforge.json"
-# boat-fix, underwater-torch, all-stacks-to-67, place-on-path
-MOD_IDS = [1286312, 1539858, 1532694, 1586696]
+# boat-fix, underwater-torch, all-stacks-to-67, place-on-path, ultimate-apple-mod
+MOD_IDS = [1286312, 1539858, 1532694, 1586696, 1883028]
 
 
 def main():

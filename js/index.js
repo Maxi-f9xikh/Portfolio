@@ -7,9 +7,9 @@ const ProjektArray = [
     ["Boatfix – Minecraft Mod", "Fixt den bekannten Bug beim Essen im Boot",              "fertig",   true,  "https://www.curseforge.com/minecraft/mc-mods/boat-fix",         "minecraft", "https://modrinth.com/mod/boatfix"],
     ["Underwater Torch",        "Ermöglicht das Platzieren von Fackeln unter Wasser",    "fertig",   false, "https://www.curseforge.com/minecraft/mc-mods/underwater-torch", "minecraft", "https://modrinth.com/mod/underwater-torch"],
     ["All Stacks to 67",        "Stapelt alle Items auf maximal 67",                      "fertig",   false, "https://www.curseforge.com/minecraft/mc-mods/all-stacks-to-67", "minecraft", "https://modrinth.com/mod/all-stacks-to-67"],
-    ["Place on Path (PoP)",     "Lets you place any block on a path and the path stays.", "fertig",   false, "https://www.curseforge.com/minecraft/mc-mods/place-on-path-pop","minecraft"],
+    ["Place on Path (PoP)",     "Lets you place any block on a path and the path stays.", "fertig",   false, "https://www.curseforge.com/minecraft/mc-mods/place-on-path-pop","minecraft", "https://modrinth.com/mod/placeonpath-pop"],
+    ["Ultimate Apples (UAM)",   "Über 30 neue Äpfel mit Spezialkräften und ein Mixer für Shakes", "fertig", false, "https://www.curseforge.com/minecraft/mc-mods/ultimate-apple-mod", "minecraft"],
     ["Horror Game",             "Unity Horror Game – in Entwicklung",                     "inarbeit", true,  "#",                                                             "unity"],
-    ["Ultimate Apple Mod",      "Viele neue Minecraft-Äpfel",                            "inarbeit", false, "#",                                                             "minecraft"],
     ["Recraft – Minecraft Mod", "Fertige Items zurückcraften",                            "pausiert", false, "#",                                                             "minecraft"],
 ];
 
@@ -36,7 +36,7 @@ function getProjectIcon(type) {
 }
 
 // CurseForge project ids by URL slug → download counts from data/curseforge.json
-const CF_IDS = { 'boat-fix': 1286312, 'underwater-torch': 1539858, 'all-stacks-to-67': 1532694, 'place-on-path-pop': 1586696 };
+const CF_IDS = { 'boat-fix': 1286312, 'underwater-torch': 1539858, 'all-stacks-to-67': 1532694, 'place-on-path-pop': 1586696, 'ultimate-apple-mod': 1883028 };
 const cfId = link => CF_IDS[(link.match(/curseforge\.com\/minecraft\/mc-mods\/([^/?#]+)/) || [])[1]];
 
 const DOWNLOAD_ICON = '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>';
@@ -84,7 +84,7 @@ function renderProjekte(containerId, featuredOnly, { excludeType = null } = {}) 
                     <p>${beschreibung}</p>
                     <div class="card-foot">
                         <span class="status ${status}">${statusText}</span>
-                        ${modId ? `<span class="dl-badge" data-mod="${modId}" hidden>${DOWNLOAD_ICON}<span></span></span>` : ''}
+                        ${modId ? `<span class="dl-badge" data-mod="${modId}" style="display:none">${DOWNLOAD_ICON}<span></span></span>` : ''}
                     </div>
                 </div>
                 ${hasPlatformChoice ? `
@@ -138,7 +138,7 @@ async function loadModDownloads() {
                 const m = mods[b.dataset.mod];
                 if (!m) return;
                 b.querySelector('span').textContent = `${m.downloads.toLocaleString('de-DE')} Downloads`;
-                b.hidden = false;
+                b.style.display = "";
             });
             return;
         } catch { /* try the next source */ }
