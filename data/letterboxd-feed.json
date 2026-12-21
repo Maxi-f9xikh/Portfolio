@@ -1,6 +1,26 @@
 {
- "fetched": "2026-12-21T08:16:36+00:00",
+ "fetched": "2026-12-21T18:03:13+00:00",
  "entries": [
+  {
+   "title": "The Seventh Seal",
+   "year": 1957,
+   "tmdb": 490,
+   "date": "2026-12-21",
+   "rating": 1.0,
+   "rewatch": false,
+   "liked": false,
+   "review": "So this is the most overrated movie I’ve ever seen this was so bad. I didn’t enjoy even one second. Almost fell asleep like two times.\n1/5"
+  },
+  {
+   "title": "Deadpool & Wolverine",
+   "year": 2024,
+   "tmdb": 533535,
+   "date": "2026-12-21",
+   "rating": 4.5,
+   "rewatch": false,
+   "liked": true,
+   "review": "The Most strange MCU movie ever bro, but also one of the funniest. So many fourth wall jokes, especially the ones with Chris and Fox were hella funny. Love that movie.\n4.5/5 9/10"
+  },
   {
    "title": "Avengers: Doomsday",
    "year": 2026,
@@ -80,26 +100,6 @@
    "rewatch": false,
    "liked": false,
    "review": "Good movie, but I feel like nostalgia and its status as a cult classic are carrying this movie really bad. I can understand why it’s so highly rated, especially considering when it came out, but it’s a bit overrated imo. I think I’ll enjoy Blade Runner 2049 with Ryan Gosling and Harrison Ford a lot more.\n4/5"
-  },
-  {
-   "title": "The Hunger Games: Sunrise on the Reaping",
-   "year": 2026,
-   "tmdb": 1300968,
-   "date": "2026-11-20",
-   "rating": 5.0,
-   "rewatch": false,
-   "liked": true,
-   "review": "HOLY SHIT. WHAT AN AMAZING MOVIE. Easily the best Hunger Games movie by far, and it’s not even close. This was actually insane. So many crazy and heartbreaking deaths and the way everything built up throughout the movie was just incredible.\nAnd bro the ending. Absolutely perfect. Seeing everyone again when they’re older, knowing that everything is finally over and the rebellion succeeded. I genuinely couldn’t have asked for a better ending. I also cried so much during it wow.\n5/5"
-  },
-  {
-   "title": "The Hunger Games: Mockingjay – Part 2",
-   "year": 2015,
-   "tmdb": 131634,
-   "date": "2026-11-19",
-   "rating": 4.0,
-   "rewatch": false,
-   "liked": false,
-   "review": "Really good movie and I especially liked the ending. Definitely a great conclusion to the story.\nBut after just watching Sunrise on the Reaping in the cinema, I honestly have to say that Mockingjay Part 2 doesn’t even come close for me.\nI also wish Haymitch had gotten more screentime. \nAfter everything that happened in Sunrise on the Reaping, I would’ve loved to see him have one last confrontation with Snow, maybe even punch him or something.\n4/5"
   }
  ]
 }
