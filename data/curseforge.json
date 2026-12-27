@@ -1,14 +1,14 @@
 {
- "fetched": "2026-12-26T21:59:46+00:00",
- "total": 25377,
+ "fetched": "2026-12-27T05:57:25+00:00",
+ "total": 25512,
  "mods": {
   "1286312": {
    "name": "BoatFix (Forge/Fabric)",
-   "downloads": 15260
+   "downloads": 15330
   },
   "1539858": {
    "name": "Underwater Torch",
-   "downloads": 903
+   "downloads": 913
   },
   "1532694": {
    "name": "All Stacks to 67",
@@ -16,11 +16,11 @@
   },
   "1586696": {
    "name": "Place on Path (PoP)",
-   "downloads": 8761
+   "downloads": 8813
   },
   "1883028": {
    "name": "Ultimate Apples (UAM)",
-   "downloads": 366
+   "downloads": 369
   }
  }
 }
